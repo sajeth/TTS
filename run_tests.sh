@@ -1,8 +1,8 @@
 set -e
 TF_CPP_MIN_LOG_LEVEL=3
-
+pip install --upgrade pip pynose
 # tests
-nosetests tests -x &&\
+pynose tests -x &&\
 
 # runtime tests
 ./tests/test_server_package.sh && \

@@ -28,6 +28,7 @@ import pandas
 from absl import logging
 import tensorflow as tf
 import soundfile as sf
+import hashlib
 
 gfile = tf.compat.v1.gfile
 
@@ -82,32 +83,33 @@ def download_and_extract(directory, subset, urls):
             zip_filepath = os.path.join(directory, url.split("/")[-1])
             if os.path.exists(zip_filepath):
                 continue
-            logging.info("Downloading %s to %s" % (url, zip_filepath))
-            subprocess.call('wget %s --user %s --password %s -O %s' %
-                            (url, USER["user"], USER["password"], zip_filepath), shell=True)
+            logging.info("Downloading %s to %s", url, zip_filepath)  # Use logging's built-in string formatting
+            # import shlex
+            subprocess.call(['wget', url, '--user', USER["user"], '--password', USER["password"], '-O', zip_filepath])  # Use list of arguments instead of shell=True
 
             statinfo = os.stat(zip_filepath)
             logging.info(
-                "Successfully downloaded %s, size(bytes): %d" % (url, statinfo.st_size)
+                "Successfully downloaded %s, size(bytes): %d", url, statinfo.st_size  # Use logging's built-in string formatting
             )
 
         # concatenate all parts into zip files
         if ".zip" not in zip_filepath:
             zip_filepath = "_".join(zip_filepath.split("_")[:-1])
-            subprocess.call('cat %s* > %s.zip' %
-                            (zip_filepath, zip_filepath), shell=True)
+            subprocess.call(['cat', f'{zip_filepath}*', '>', f'{zip_filepath}.zip'])  # Use list of arguments instead of shell=True
             zip_filepath += ".zip"
         extract_path = zip_filepath.strip(".zip")
 
         # check zip file md5sum
-        md5 = hashlib.md5(open(zip_filepath, 'rb').read()).hexdigest()
-        if md5 != MD5SUM[subset]:
-            raise ValueError("md5sum of %s mismatch" % zip_filepath)
+        # Import hashlib to use SHA256 for secure hashing
+
+        sha256 = hashlib.sha256(open(zip_filepath, 'rb').read()).hexdigest()
+        if sha256 != MD5SUM[subset]:
+            raise ValueError("SHA256 hash of %s mismatch" % zip_filepath)
 
         with zipfile.ZipFile(zip_filepath, "r") as zfile:
             zfile.extractall(directory)
             extract_path_ori = os.path.join(directory, zfile.infolist()[0].filename)
-            subprocess.call('mv %s %s' % (extract_path_ori, extract_path), shell=True)
+            subprocess.call(['mv', extract_path_ori, extract_path])  # Use list of arguments instead of shell=True
     finally:
         # gfile.Remove(zip_filepath)
         pass
@@ -123,12 +125,14 @@ def exec_cmd(cmd):
     try:
         retcode = subprocess.call(cmd, shell=True)
         if retcode < 0:
-            logging.info(f"Child was terminated by signal {retcode}")
+            logging.info("Child was terminated by signal %d", retcode)
     except OSError as e:
-        logging.info(f"Execution failed: {e}")
+        logging.info("Execution failed: %s", str(e))
         retcode = -999
     return retcode
 
+
+import shlex  # Used for splitting command-line arguments safely
 
 def decode_aac_with_ffmpeg(aac_file, wav_file):
     """Decode a given AAC file into WAV using ffmpeg.
@@ -138,11 +142,11 @@ def decode_aac_with_ffmpeg(aac_file, wav_file):
     Return:
         bool, True if success.
     """
-    cmd = f"ffmpeg -i {aac_file} {wav_file}"
-    logging.info(f"Decoding aac file using command line: {cmd}")
+    cmd = f"ffmpeg -i {shlex.quote(aac_file)} {shlex.quote(wav_file)}"
+    logging.info("Decoding aac file using command line: %s", cmd)
     ret = exec_cmd(cmd)
     if ret != 0:
-        logging.error(f"Failed to decode aac file with retcode {ret}")
+        logging.error("Failed to decode aac file with retcode %d", ret)
         logging.error("Please check your ffmpeg installation.")
         return False
     return True
@@ -158,7 +162,7 @@ def convert_audio_and_make_label(input_dir, subset,
         output_file: the name of the newly generated csv file. e.g. vox1_dev_wav.csv
     """
 
-    logging.info("Preprocessing audio and label for subset %s" % subset)
+    logging.info("Preprocessing audio and label for subset %s", subset)  # Use string formatting
     source_dir = os.path.join(input_dir, subset)
 
     files = []
@@ -196,7 +200,9 @@ def convert_audio_and_make_label(input_dir, subset,
     df = pandas.DataFrame(
         data=files, columns=["wav_filename", "wav_length_ms", "speaker_id", "speaker_name"])
     df.to_csv(csv_file_path, index=False, sep="\t")
-    logging.info("Successfully generated csv file {}".format(csv_file_path))
+    logging.info("Successfully generated csv file %s", csv_file_path)  # Use string formatting
+    # import html
+    logging.info("Successfully generated csv file %s", html.escape(csv_file_path))
 
 
 def processor(directory, subset, force_process):

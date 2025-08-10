@@ -113,6 +113,79 @@ We use ```espeak``` to convert graphemes to phonemes. You might need to install 
 sudo apt-get install espeak 
 ```
 
+## Docker Usage
+
+### Build and run with Docker
+```bash
+# Build the image
+docker build -t tts .
+
+# Run TTS server
+docker run --rm -p 5002:5002 -v ./output:/app/output tts tts-server --port 5002
+
+# List available models
+docker run --rm tts tts --list_models
+
+# Synthesize speech
+docker run --rm -v ./output:/app/output tts tts --text "Hello World" --model_name "tts_models/en/ljspeech/tacotron2-DCA" --out_path /app/output/speech.wav
+```
+
+### Using Docker Compose
+```bash
+# Start TTS server
+docker-compose up tts-server
+
+# Run other services
+docker-compose run --rm tts-list
+docker-compose run --rm tts-synthesize
+```
+
+## Podman Usage
+
+### Setup Podman (macOS/Windows)
+```bash
+# Initialize and start Podman machine
+podman machine init
+podman machine start
+```
+
+### Using the run script (Recommended)
+```bash
+# Start TTS server
+./podman-run.sh server
+
+# List available models
+./podman-run.sh list
+
+# Synthesize speech
+./podman-run.sh synthesize "Hello World"
+```
+
+### Using Podman Compose
+```bash
+# Start TTS server
+podman compose up tts-server
+
+# Run other services
+podman compose run --rm tts-list
+podman compose run --rm tts-synthesize
+```
+
+### Manual Podman commands
+```bash
+# Build image
+podman build -t tts:latest .
+
+# Run server
+podman run --rm -p 5002:5002 -v ./output:/app/output:Z tts:latest tts-server --port 5002
+
+# List models
+podman run --rm tts:latest tts --list_models
+
+# Synthesize speech
+podman run --rm -v ./output:/app/output:Z tts:latest tts --text "Hello World" --model_name "tts_models/en/ljspeech/tacotron2-DCA" --out_path /app/output/speech.wav
+```
+
 ## Directory Structure
 ```
 |- notebooks/       (Jupyter Notebooks for model evaluation, parameter selection and data analysis.)

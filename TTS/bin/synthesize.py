@@ -75,7 +75,7 @@ def main():
     parser.add_argument(
         '--model_name',
         type=str,
-        default="tts_models/en/ljspeech/speedy-speech-wn",
+        default="tts_models/en/ljspeech/glow-tts",
         help=
         'Name of one of the pre-trained tts models in format <language>/<dataset>/<model_name>'
     )

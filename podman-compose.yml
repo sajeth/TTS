@@ -1,0 +1,27 @@
+services:
+  tts-server:
+    build: .
+    ports:
+      - "5002:5002"
+    volumes:
+      - ./output:/app/output:Z
+    command: tts-server --port 5002
+
+#  tts-list:
+#    build: .
+#    command: tts --list_models
+#
+#  tts-synthesize:
+#    build: .
+#    volumes:
+#      - ./output:/app/output:Z
+#    command: tts --text "Hello World" --model_name "tts_models/en/ljspeech/tacotron2-DCA" --out_path /app/output/speech.wav
+#
+#  tts-dev:
+#    build: .
+#    volumes:
+#      - .:/app:Z
+#      - ./output:/app/output:Z
+#    command: bash
+#    stdin_open: true
+#    tty: true

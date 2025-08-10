@@ -1,2 +1,61 @@
 [build-system]
-requires = ["setuptools", "wheel", "Cython", "numpy==1.17.5"]
+requires = ["setuptools>=64", "wheel", "Cython>=3.0.10", "numpy>=2.2.6"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "TTS"
+version = "0.0.10"
+description = "Text to Speech with Deep Learning"
+readme = "README.md"
+requires-python = ">=3.6,<=3.13.6"
+license = {text = "MPL-2.0"}
+authors = [{name = "Eren Gölge", email = "egolge@mozilla.com"}]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)",
+    "Operating System :: OS Independent",
+]
+dynamic = ["dependencies"]
+
+[project.urls]
+Homepage = "https://github.com/mozilla/TTS"
+Documentation = "https://github.com/mozilla/TTS/wiki"
+Repository = "https://github.com/mozilla/TTS"
+Issues = "https://github.com/mozilla/TTS/issues"
+
+[project.scripts]
+tts = "TTS.bin.synthesize:main"
+tts-server = "TTS.server.server:main"
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["TTS*"]
+
+[tool.setuptools.package-data]
+TTS = ["server/templates/*"]
+
+[project.optional-dependencies]
+dev = [
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+    "pre-commit>=3.0.0",
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0"
+]
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+addopts = "--cov=TTS --cov-report=html --cov-report=term"

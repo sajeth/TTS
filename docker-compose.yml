@@ -1,0 +1,28 @@
+services:
+#  tts:
+#    build: .
+#    volumes:
+#      - ./output:/app/output
+#    command: tts --text "HelloWorld" --model_name "tts_models/en/ljspeech/tacotron2-DCA" --out_path /app/output/speech.wav
+#
+#  tts-list:
+#    build: .
+#    command: tts --list_models
+
+  mozilla-tts-server:
+    build: .
+    ports:
+      - "5002:5002"
+#    volumes:
+#      - ./output:/app/output
+    command: tts-server --port 5002
+#    command: python simple_server.py
+
+#  tts-dev:
+#    build: .
+#    volumes:
+#      - .:/app
+#      - ./output:/app/output
+#    command: bash
+#    stdin_open: true
+#    tty: true

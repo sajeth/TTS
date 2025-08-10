@@ -17,7 +17,7 @@ def create_argparser():
 
     parser = argparse.ArgumentParser()
     parser.add_argument('--list_models', type=convert_boolean, nargs='?', const=True, default=False, help='list available pre-trained tts and vocoder models.')
-    parser.add_argument('--model_name', type=str, default="tts_models/en/ljspeech/speedy-speech-wn", help='name of one of the released tts models.')
+    parser.add_argument('--model_name', type=str, default="tts_models/en/ljspeech/glow-tts", help='name of one of the released tts models.')
     parser.add_argument('--vocoder_name', type=str, default=None, help='name of one of the released vocoder models.')
     parser.add_argument('--tts_checkpoint', type=str, help='path to custom tts checkpoint file')
     parser.add_argument('--tts_config', type=str, help='path to custom tts config.json file')

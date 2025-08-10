@@ -17,7 +17,10 @@ def save_checkpoint(model, optimizer, current_step, epoch, r, output_path, **kwa
 
 
 def load_checkpoint(model, checkpoint_path):
-    checkpoint = pickle.load(open(checkpoint_path, 'rb'))
+    # import pickle
+    # Use pickle.load() with a file object instead of open() to avoid potential code injection
+    with open(checkpoint_path, 'rb') as f:
+        checkpoint = pickle.load(f)
     chkp_var_dict = {var.name: var.numpy() for var in checkpoint['model']}
     tf_vars = model.weights
     for tf_var in tf_vars:

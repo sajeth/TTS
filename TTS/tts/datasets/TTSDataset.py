@@ -1,12 +1,13 @@
 import collections
 import os
 import random
-from multiprocessing import Manager, Pool
+from multiprocessing import Pool
 
 import numpy as np
 import torch
 import tqdm
 from torch.utils.data import Dataset
+
 from TTS.tts.utils.data import (prepare_data, prepare_stop_target,
                                 prepare_tensor)
 from TTS.tts.utils.text import (pad_with_eos_bos, phoneme_to_sequence,
@@ -274,7 +275,7 @@ class MyDataset(Dataset):
         """
 
         # Puts each data field into a tensor with outer dimension batch size
-        if isinstance(batch[0], collections.Mapping):
+        if isinstance(batch[0], collections.abc.Mapping):
 
             text_lenghts = np.array([len(d["text"]) for d in batch])
 

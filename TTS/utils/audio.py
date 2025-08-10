@@ -127,9 +127,10 @@ class AudioProcessor(object):
     def _build_mel_basis(self, ):
         if self.mel_fmax is not None:
             assert self.mel_fmax <= self.sample_rate // 2
+
         return librosa.filters.mel(
-            self.sample_rate,
-            self.fft_size,
+            sr=self.sample_rate,
+            n_fft=self.fft_size,
             n_mels=self.num_mels,
             fmin=self.mel_fmin,
             fmax=self.mel_fmax)
@@ -309,7 +310,7 @@ class AudioProcessor(object):
 
     def _griffin_lim(self, S):
         angles = np.exp(2j * np.pi * np.random.rand(*S.shape))
-        S_complex = np.abs(S).astype(np.complex)
+        S_complex = np.abs(S).astype(complex)
         y = self._istft(S_complex * angles)
         for _ in range(self.griffin_lim_iters):
             angles = np.exp(1j * np.angle(self._stft(y)))

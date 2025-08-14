@@ -134,8 +134,8 @@ def mailabs(root_path, meta_files=None):
         if speaker_name_match is None:
             continue
         speaker_name = speaker_name_match.group("speaker_name")
-        print(" | > {}".format(csv_file))
-        with open(txt_file, 'r') as ttf:
+        print(f" | > {csv_file}")
+        with open(txt_file, 'r', encoding='utf-8') as ttf:
             for line in ttf:
                 cols = line.split('|')
                 if meta_files is None:
@@ -159,7 +159,7 @@ def ljspeech(root_path, meta_file):
     txt_file = os.path.join(root_path, meta_file)
     items = []
     speaker_name = "ljspeech"
-    with open(txt_file, 'r') as ttf:
+    with open(txt_file, 'r', encoding='utf-8') as ttf:
         for line in ttf:
             cols = line.split('|')
             wav_file = os.path.join(root_path, 'wavs', cols[0] + '.wav')
@@ -362,12 +362,12 @@ def _voxcel_x(root_path, meta_file, voxcel_idx):
             text = None  # VoxCel does not provide transciptions, and they are not needed for training the SE
             meta_data.append(f"{text}|{path}|voxcel{voxcel_idx}_{speaker_id}\n")
             cnt += 1
-        with open(str(cache_to), 'w') as f:
+        with open(str(cache_to), 'w', encoding='utf-8') as f:
             f.write("".join(meta_data))
         if cnt < expected_count:
             raise ValueError(f"Found too few instances for Voxceleb. Should be around {expected_count}, is: {cnt}")
 
-    with open(str(cache_to), 'r') as f:
+    with open(str(cache_to), 'r', encoding='utf-8') as f:
         return [x.strip().split('|') for x in f.readlines()]
 
 

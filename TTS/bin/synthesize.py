@@ -185,7 +185,7 @@ def main():
     # load models
     synthesizer = Synthesizer(model_path, config_path, vocoder_path, vocoder_config_path, args.use_cuda)
 
-    print(" > Text: {}".format(args.text))
+    print(f" > Text: {args.text}")
 
     # # handle multi-speaker setting
     # if not model_config.use_external_speaker_embedding_file and args.speaker_idx is not None:
@@ -218,7 +218,7 @@ def main():
     file_name = file_name.translate(
         str.maketrans('', '', string.punctuation.replace('_', ''))) + '.wav'
     out_path = os.path.join(args.out_path, file_name)
-    print(" > Saving output to {}".format(out_path))
+    print(f" > Saving output to {out_path}")
     synthesizer.save_wav(wav, out_path,)
 
 

@@ -132,7 +132,7 @@ class ModelManager(object):
     def _download_zip_file(file_url, output):
         """Download the target zip file and extract the files
         to a folder with the same name as the zip file."""
-        r = requests.get(file_url)
+        r = requests.get(file_url, timeout=30)
         z = zipfile.ZipFile(io.BytesIO(r.content))
         z.extractall(output)
 

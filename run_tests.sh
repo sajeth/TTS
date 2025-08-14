@@ -1,6 +1,6 @@
 set -e
 TF_CPP_MIN_LOG_LEVEL=3
-pip install --upgrade pip pynose
+pip3 install --upgrade pip pynose
 # tests
 pynose tests -x &&\
 

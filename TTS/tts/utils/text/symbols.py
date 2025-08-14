@@ -52,7 +52,7 @@ def parse_symbols():
 
 
 if __name__ == '__main__':
-    print(" > TTS symbols {}".format(len(symbols)))
+    print(f" > TTS symbols {len(symbols)}")
     print(symbols)
-    print(" > TTS phonemes {}".format(len(phonemes)))
+    print(f" > TTS phonemes {len(phonemes)}")
     print(''.join(sorted(phonemes)))

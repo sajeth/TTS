@@ -59,8 +59,7 @@ class TacotronTrainTest(unittest.TestCase):
             memory_size=c.memory_size
         ).to(device)  #FIXME: missing num_speakers parameter to Tacotron ctor
         model.train()
-        print(" > Num parameters for Tacotron model:%s" %
-              (count_parameters(model)))
+        print(f" > Num parameters for Tacotron model:{count_parameters(model)}")
         model_ref = copy.deepcopy(model)
         count = 0
         for param, param_ref in zip(model.parameters(),
@@ -345,11 +344,10 @@ class SCGSTMultiSpeakeTacotronTrainTest(unittest.TestCase):
             optimizer.step()
         # check parameter changes
         count = 0
-        for name_param, param_ref in zip(model.named_parameters(),
-                                         model_ref.parameters()):
+        for (name, param), param_ref in zip(model.named_parameters(),
+                                             model_ref.parameters()):
             # ignore pre-higway layer since it works conditional
             # if count not in [145, 59]:
-            name, param = name_param
             if name == 'gst_layer.encoder.recurrence.weight_hh_l0':
                 continue
             assert (param != param_ref).any(

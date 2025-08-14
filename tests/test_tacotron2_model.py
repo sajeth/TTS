@@ -290,6 +290,5 @@ class SCGSTMultiSpeakeTacotronTrainTest(unittest.TestCase):
             if name == 'gst_layer.encoder.recurrence.weight_hh_l0':
                 continue
             assert (param != param_ref).any(
-            ), "param {} with shape {} not updated!! \n{}\n{}".format(
-                count, param.shape, param, param_ref)
+            ), f"param {count} with shape {param.shape} not updated!! \n{param}\n{param_ref}"
             count += 1

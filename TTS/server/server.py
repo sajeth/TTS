@@ -26,7 +26,7 @@ def create_argparser():
     parser.add_argument('--vocoder_checkpoint', type=str, default=None, help='path to vocoder checkpoint file.')
     parser.add_argument('--port', type=int, default=5002, help='port to listen on.')
     parser.add_argument('--use_cuda', type=convert_boolean, default=False, help='true to use CUDA.')
-    parser.add_argument('--debug', type=convert_boolean, default=False, help='true to enable Flask debug mode.')
+    parser.add_argument('--debug', type=convert_boolean, default=os.getenv('FLASK_DEBUG', 'false').lower() in ['true', '1', 'yes'], help='true to enable Flask debug mode.')
     parser.add_argument('--show_details', type=convert_boolean, default=False, help='Generate model detail page.')
     return parser
 
@@ -110,7 +110,11 @@ def tts():
 
 
 def main():
-    app.run(debug=args.debug, host='0.0.0.0', port=args.port)
+    debug_mode = args.debug or os.getenv('FLASK_DEBUG', 'false').lower() in ['true', '1', 'yes']
+    if not debug_mode:
+        print("WARNING: This is a development server. Use a production WSGI server like Gunicorn for production deployment.")
+        print("Example: gunicorn -w 4 -b 0.0.0.0:5002 TTS.server.server:app")
+    app.run(debug=debug_mode, host='0.0.0.0', port=args.port)
 
 
 if __name__ == '__main__':

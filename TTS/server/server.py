@@ -99,6 +99,10 @@ def details():
                            , args=args.__dict__
                           )
 
+@app.route('/health')
+def health():
+    return {'status': 'healthy'}, 200
+
 @app.route('/api/tts', methods=['GET'])
 def tts():
     text = request.args.get('text')
